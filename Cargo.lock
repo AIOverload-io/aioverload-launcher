@@ -74,7 +74,7 @@ dependencies = [
 [[package]]
 name = "aioverload-harness"
 version = "0.1.0"
-source = "git+https://github.com/AIOverload-io/aioverload-harness.git#7b255ebb517556d8debe98b2e67f081bc7f5b821"
+source = "git+https://github.com/AIOverload-io/aioverload-harness.git#4518e8b6a9bfd08b8ffb933d1f52e41ee17fa4a0"
 dependencies = [
  "aioverload-events",
  "aioverload-iam",
@@ -92,6 +92,7 @@ dependencies = [
  "schemars 1.2.3",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "sqlx",
  "tokio",
  "tokio-util",
