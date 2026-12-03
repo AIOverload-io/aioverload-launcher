@@ -91,6 +91,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      # The deployment suite (tests/deployment.rs) composes real
+      # AgentDeployments whose bridge sidecar is the real bridge binary, so
+      # the runner needs the `aioverload-bridge:test` image. The bridge repo
+      # carries no Dockerfile and is never a Cargo dependency (no path
+      # dependency — the image is a Docker fixture, platform-pinned through
+      # the launcher's `deployment.bridge_image`): it is checked out at the
+      # accepted SHA into a separate path and built with the committed
+      # tests/bridge.Dockerfile. Bump `ref` when a new bridge version is
+      # accepted; the suite then proves whatever the pinned image contains.
+      - uses: actions/checkout@v5
+        with:
+          repository: AIOverload-io/aioverload-bridge
+          ref: d504f7c4ab2f5a32064e1657fb1f938b6e812cfe
+          path: bridge-checkout
+      - name: Build the bridge image the deployment suite composes with
+        run: docker build -t aioverload-bridge:test -f tests/bridge.Dockerfile bridge-checkout
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       # integration tests boot the real stack themselves: Postgres and NATS
