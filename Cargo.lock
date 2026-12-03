@@ -57,7 +57,7 @@ dependencies = [
 [[package]]
 name = "aioverload-events"
 version = "0.1.0"
-source = "git+https://github.com/AIOverload-io/aioverload-events.git#58232499d1ecc3d8231375160c82c45d3ae0c653"
+source = "git+https://github.com/AIOverload-io/aioverload-events.git#b567a866756355bca614629f53e368ce0b8fe1c9"
 dependencies = [
  "aioverload-shared",
  "async-nats",
@@ -178,7 +178,7 @@ dependencies = [
 [[package]]
 name = "aioverload-sandbox"
 version = "0.1.0"
-source = "git+https://github.com/AIOverload-io/aioverload-sandbox.git#b28078dfe6ff10c434921411403b81053e8b90e9"
+source = "git+https://github.com/AIOverload-io/aioverload-sandbox.git#dfa9397831f65093d1670b53d50883cf2deda228"
 dependencies = [
  "aioverload-events",
  "aioverload-iam",
