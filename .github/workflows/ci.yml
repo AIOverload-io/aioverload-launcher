@@ -2,7 +2,9 @@
 # aioverload-sandbox, plus the aioverload-harness and aioverload-iam-server
 # dev-dependencies) are consumed as git dependencies (public remotes), so
 # CI needs no sibling checkouts — cargo fetches them like any other
-# dependency.
+# dependency. One exception: the sqlx job keeps the aioverload-sandbox
+# checkout purely as a filesystem fixture for its migrations (see that
+# job's comment).
 
 name: ci
 
@@ -36,9 +38,15 @@ jobs:
 
   sqlx:
     # The SQL-first gate: the queries in queries/*.sql must match the schema
-    # and the committed offline cache under .sqlx/. A Postgres service runs
-    # the launcher's own migrations, then `cargo sqlx prepare --check`
-    # verifies the cache covers every query exactly as committed.
+    # and the committed offline cache under .sqlx/. `cargo sqlx prepare
+    # --check` compiles EVERY query in the build — the launcher's AND the
+    # sandbox's (a normal dependency whose idempotence store queries the
+    # `environments` and `commands` tables) — against the live database, so
+    # the database needs both schemas. The sandbox's migration files are
+    # applied out-of-band (psql, not `sqlx migrate run`): both repos number
+    # their migrations from 0001, and one `_sqlx_migrations` history cannot
+    # hold two different checksums for the same version — the sandbox
+    # checkout is a filesystem fixture for its schema only, never for Cargo.
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -57,11 +65,23 @@ jobs:
       DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/launcher
     steps:
       - uses: actions/checkout@v5
+      # Only the sqlx job needs the sandbox's migrations; the other jobs
+      # neither run nor need them.
+      - uses: actions/checkout@v5
+        with:
+          repository: AIOverload-io/aioverload-sandbox
+          path: sandbox-checkout
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - uses: taiki-e/install-action@v2
         with:
           tool: sqlx-cli@0.9.1
+      - name: Apply the sandbox's schema (out-of-band, for its queries)
+        run: |
+          sudo apt-get install -y postgresql-client
+          for f in sandbox-checkout/migrations/*.sql; do
+            psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"
+          done
       - name: Run the launcher's migrations
         run: sqlx migrate run --source migrations
       - name: Check the committed offline cache
