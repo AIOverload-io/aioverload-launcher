@@ -103,7 +103,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: AIOverload-io/aioverload-bridge
-          ref: 3b0e08c976b3480ef9e72be7c95c8da22b65cd63
+          ref: cd1d6f9ac1f0af7d8eeb3a924797f3decee93ec5
           path: bridge-checkout
       - name: Build the bridge image the deployment suite composes with
         run: docker build -t aioverload-bridge:test -f tests/bridge.Dockerfile bridge-checkout
