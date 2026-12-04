@@ -1,3 +1,10 @@
+> **ARCHIVED — development moved to the monorepo.**
+> Canonical development of this crate now lives in
+> [AIOverload-io/aioverload-platform](https://github.com/AIOverload-io/aioverload-platform)
+> at `crates/aioverload-launcher` (imported with full history; see commit `a818163`).
+> This repository is kept read-only for its history, tags and releases —
+> please do not open issues or PRs here.
+
 # aioverload-launcher
 
 Agent launches for the AiOverload platform: one guarded API that turns a prompt into a running harness — a delegated agent in a sandboxed environment, its output streamed and recorded, its artifacts kept, its lifecycle on the event bus.
